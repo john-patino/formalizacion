@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decreto 391 de 2025 - Formalización Docente Colombia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: #fafafa;
+        }
+
+        /* Navbar Horizontal Moderna */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            transition: 0.3s;
+        }
+
+        /* Header Hero */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        main {
+            background: var(--white);
+            margin: 2rem auto;
+            max-width: 1400px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+
+        /* Stats Cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Video Section */
+        .video-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 12px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-title {
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        /* Sección UPC - ASPU Especial */
+        .upc-section {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: var(--dark-color);
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .upc-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .upc-header h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .upc-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .alert-box {
+            background: #fee2e2;
+            border-left: 5px solid var(--danger-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .alert-box h4 {
+            color: var(--danger-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 5px solid;
+        }
+
+        .info-box.primary {
+            background: #dbeafe;
+            border-color: var(--primary-color);
+        }
+
+        .info-box.success {
+            background: #d1fae5;
+            border-color: var(--success-color);
+        }
+
+        .info-box.warning {
+            background: #fef3c7;
+            border-color: var(--accent-color);
+        }
+
+        .info-box h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Timeline Mejorado */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 5px solid var(--white);
+            box-shadow: 0 0 0 4px var(--primary-color);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Accordion Mejorado */
+        .accordion {
+            margin: 2rem 0;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border: 2px solid var(--light-color);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .accordion-header {
+            background: linear-gradient(to right, var(--light-color), var(--white));
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+            padding: 1.5rem;
+        }
+
+        /* Headings */
+        h2 {
+            color: var(--dark-color);
+            font-size: 2.5rem;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1.5rem 0 1.5rem 2.5rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        /* Quote Mejorado */
+        .quote {
+            background: linear-gradient(135deg, #e0e7ff 0%, #ddd6fe 100%);
+            border-left: 5px solid var(--primary-color);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            color: var(--primary-color);
+            opacity: 0.3;
+        }
+
+        .quote strong {
+            display: block;
+            margin-top: 1rem;
+            font-style: normal;
+            color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #111827);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .timeline-marker {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--secondary-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 1rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                padding: 1rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Horizontal -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Decreto 391/2025</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#inicio" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#videos" class="nav-link">
+                        <i class="fas fa-video"></i>
+                        <span>Videos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#que-es" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Qué es</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#upc" class="nav-link">
+                        <i class="fas fa-university"></i>
+                        <span>UPC-ASPU</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#cronograma" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Cronograma</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#debates" class="nav-link">
+                        <i class="fas fa-comments"></i>
+                        <span>Debates</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-balance-scale"></i> Decreto 391 de 2025</h1>
+            <p>Formalización Laboral Docente en Universidades Públicas de Colombia</p>
+            <p style="font-size: 1rem; opacity: 0.9;">
+                <i class="far fa-calendar"></i> Última actualización: Noviembre 2025
+            </p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <span class="stat-number">65,000+</span>
+                <span class="stat-label">Docentes Beneficiados</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-university"></i></div>
+                <span class="stat-number">34</span>
+                <span class="stat-label">Universidades Públicas</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <span class="stat-number">80%</span>
+                <span class="stat-label">Meta 2027</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                <span class="stat-number">$3B</span>
+                <span class="stat-label">Inversión Histórica</span>
+            </div>
+        </div>
+
+        <!-- Videos Section -->
+        <section id="videos" class="video-section">
+            <h2><i class="fas fa-play-circle"></i> Videos Informativos</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/qdo8FjK5dTY" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-title">
+                        <i class="fas fa-video"></i> Dignidad laboral para las universidades públicas | Ministro Daniel Rojas
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/kWejj4Bmwn4" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-title">
+                        <i class="fas fa-video"></i> Decreto de Formalización Laboral para Docentes y Administrativos
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Qué es el Decreto -->
+        <section id="que-es">
+            <h2><i class="fas fa-info-circle"></i> ¿Qué es el Decreto 391 de 2025?</h2>
+            
+            <p>El Decreto 391 de 2025, expedido el 1 de abril de 2025 y firmado por el presidente Gustavo Petro junto con los ministros de Educación y Trabajo, establece los lineamientos para la formalización laboral de docentes ocasionales, catedráticos y personal administrativo en las instituciones de educación superior públicas de Colombia.</p>
+
+            <div class="info-box primary">
+                <h3><i class="fas fa-bullseye"></i> Objetivo Principal</h3>
+                <p>Establecer los elementos mínimos para el diseño e implementación de planes de formalización laboral en las Instituciones de Educación Superior Estatales u Oficiales, en búsqueda de condiciones laborales dignas y estables.</p>
+            </div>
+
+            <h3><i class="fas fa-users-cog"></i> ¿A quiénes beneficia?</h3>
+            <ul>
+                <li><strong><i class="fas fa-chalkboard-teacher"></i> Docentes ocasionales:</strong> Profesores con contratos temporales sin estabilidad laboral</li>
+                <li><strong><i class="fas fa-clock"></i> Docentes de hora cátedra:</strong> Profesores que cobran por las horas de clase dictadas</li>
+                <li><strong><i class="fas fa-briefcase"></i> Personal administrativo:</strong> Trabajadores en condiciones de contratación temporal</li>
+                <li><strong><i class="fas fa-check-circle"></i> Total beneficiarios:</strong> Más de 65,000 profesionales de la educación superior</li>
+            </ul>
+
+            <div class="quote">
+                "No podemos hablar de calidad en la universidad pública si no tenemos dignidad para los docentes que tienen incluso estudios de posgrado y están siendo mal remunerados."
+                <strong>- Daniel Rojas, Ministro de Educación Nacional</strong>
+            </div>
+        </section>
+
+        <!-- Sección Especial UPC - ASPU -->
+        <section id="upc" class="upc-section">
+            <div class="upc-header">
+                <h2><i class="fas fa-university"></i> Universidad Popular del Cesar - ASPU</h2>
+                <p style="color: white; font-size: 1.2rem;">Caso emblemático de la lucha por la formalización docente</p>
+            </div>
+
+            <div class="upc-content">
+                <h3><i class="fas fa-exclamation-triangle"></i> Situación Crítica</h3>
+                <p>La Universidad Popular del Cesar representa uno de los casos más emblemáticos y urgentes en la implementación del Decreto 391 de 2025. Los docentes y el sindicato ASPU Cesar han enfrentado resistencia institucional para la adopción del decreto.</p>
+
+                <div class="alert-box">
+                    <h4><i class="fas fa-megaphone"></i> Alerta de Movilización</h4>
+                    <p><strong>Los docentes de la UPC, liderados por ASPU Cesar y su presidente regional Raúl Bermúdez, han advertido sobre una posible huelga pacífica si el Consejo Superior Universitario no adopta e implementa el Decreto 391 de manera inmediata.</strong></p>
+                </div>
+
+                <h3><i class="fas fa-list-ul"></i> Demandas de ASPU Cesar</h3>
+                <ul>
+                    <li><i class="fas fa-gavel"></i> <strong>Adopción inmediata del Decreto 391:</strong> El Consejo Superior debe reunirse y aprobar formalmente la implementación del decreto</li>
+                    <li><i class="fas fa-unlock"></i> <strong>Fin al congelamiento:</strong> El rector Robert Romero debe descongelar el proceso de formalización que fue suspendido unilateralmente</li>
+                    <li><i class="fas fa-users"></i> <strong>Participación sindical:</strong> Garantizar la participación activa de ASPU en la elaboración del plan de formalización</li>
+                    <li><i class="fas fa-balance-scale"></i> <strong>Justicia laboral:</strong> Reconocer los derechos laborales de cientos de docentes que han trabajado por décadas con salarios injustos</li>
+                </ul>
+
+                <h3><i class="fas fa-clipboard-list"></i> Problemáticas Identificadas en la UPC</h3>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-user-times"></i> Ausencia de Liderazgo del CSU</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>El Consejo Superior Universitario no se ha reunido para analizar y adoptar el Decreto 391. Los miembros del consejo han permanecido en silencio frente a esta situación crítica que afecta a toda la comunidad universitaria.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-ban"></i> Congelamiento Unilateral por el Rector</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>El rector Robert Romero declaró públicamente que el Decreto 391 quedaba "congelado" en la UPC, sin consultar con los docentes ni con sus representantes. Esta decisión es contraria a los intereses de la institución y viola los derechos de los trabajadores.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-user-slash"></i> Indiferencia del Delegado Docente</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Guillermo Echavarría, delegado de los docentes ante el CSU, ha mostrado indiferencia ante la situación. Los docentes esperan que lidere el proceso de reivindicación laboral, pero no ha tomado acciones concretas para defender sus intereses.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-money-bill-wave"></i> Salarios Injustos e Irrisorios</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Los docentes ocasionales, provisionales y de cátedra en la UPC reciben salarios muy por debajo de los docentes de carrera, a pesar de realizar las mismas labores académicas. Muchos trabajan por décadas sin estabilidad ni prestaciones adecuadas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3><i class="fas fa-fist-raised"></i> Acciones de Protesta Planificadas</h3>
+                <div class="info-box warning">
+                    <p><strong>ASPU Cesar ha manifestado su decisión de:</strong></p>
+                    <ul>
+                        <li><i class="fas fa-hand-paper"></i> Interrumpir la próxima reunión del Consejo Superior para exigir la adopción del decreto</li>
+                        <li><i class="fas fa-users"></i> Organizar movilizaciones pacíficas con docentes y administrativos</li>
+                        <li><i class="fas fa-bullhorn"></i> Hacer visible la situación ante la comunidad universitaria y regional</li>
+                        <li><i class="fas fa-balance-scale"></i> Denunciar públicamente la inacción de las autoridades universitarias</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    "La formalización no representa una concesión, sino una responsabilidad institucional que garantizará derechos adquiridos largamente postergados."
+                    <strong>- Raúl Bermúdez, Presidente Regional ASPU Cesar</strong>
+                </div>
+
+                <h3><i class="fas fa-chart-line"></i> Lo que está en Juego</h3>
+                <p>La implementación del Decreto 391 en la Universidad Popular del Cesar no es solo una cuestión administrativa, sino un asunto de <strong>justicia social y dignidad laboral</strong>. La decisión del Consejo Superior y del rector determinará:</p>
+                <ul>
+                    <li><i class="fas fa-graduation-cap"></i> La calidad de la educación en el Cesar</li>
+                    <li><i class="fas fa-shield-alt"></i> La estabilidad laboral de cientos de familias</li>
+                    <li><i class="fas fa-book"></i> El futuro de la investigación y la docencia en la región</li>
+                    <li><i class="fas fa-gavel"></i> El cumplimiento de la ley y los derechos constitucionales</li>
+                </ul>
+
+                <div class="info-box success">
+                    <h3><i class="fas fa-lightbulb"></i> Llamado a la Acción</h3>
+                    <p>El caso de la UPC requiere atención urgente del Ministerio de Educación Nacional, el Ministerio de Trabajo y la comunidad universitaria nacional. La resistencia institucional no puede continuar bloqueando un derecho legítimo de los trabajadores.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cronograma -->
+        <section id="cronograma">
+            <h2><i class="fas fa-calendar-check"></i> Cronograma de Implementación</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="far fa-calendar"></i> Abril - Mayo 2025</div>
+                        <h3>Fase de Preparación</h3>
+                        <ul>
+                            <li>Socialización del decreto en las instituciones</li>
+                            <li>Instalación de mesas de formalización</li>
+                            <li>Elaboración y aprobación de planes institucionales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="far fa-calendar"></i> Junio 2025 - Nov 2026</div>
+                        <h3>Fase de Concursos</h3>
+                        <ul>
+                            <li>Desarrollo de concursos de mérito</li>
+                            <li>Evaluación y selección de candidatos</li>
+                            <li>Vinculación progresiva de docentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="far fa-calendar"></i> Diciembre 2026</div>
+                        <h3>Primera Meta: 40%</h3>
+                        <ul>
+                            <li>40% de los empleos formalizados</li>
+                            <li>Evaluación de avances</li>
+                            <li>Ajustes necesarios a los planes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="far fa-calendar"></i> Diciembre 2027</div>
+                        <h3>Meta Final: 80%</h3>
+                        <ul>
+                            <li>80% de los empleos formalizados</li>
+                            <li>Consolidación del proceso</li>
+                            <li>Evaluación integral del impacto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Debates y Controversias -->
+        <section id="debates">
+            <h2><i class="fas fa-comments"></i> Principales Debates y Controversias</h2>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-money-bill-wave"></i> 1. Financiación y Sostenibilidad Fiscal</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>El Desafío:</strong> Según el Sistema Universitario Estatal (SUE), la implementación requiere aproximadamente <strong>$2.9 billones de pesos</strong> adicionales. La Contraloría advierte sobre la falta de fuentes claras de financiación.</p>
+                        <p><strong>Posiciones:</strong></p>
+                        <ul>
+                            <li><strong>Gobierno:</strong> Financiación provendrá de recursos adicionales a la base presupuestal</li>
+                            <li><strong>Congreso:</strong> Preocupación por posible autofinanciación de universidades</li>
+                            <li><strong>Sindicatos:</strong> Solicitan IPC + 15% de aumento presupuestal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-balance-scale"></i> 2. Autonomía Universitaria vs. Derechos Laborales</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>El Conflicto:</strong> El SUE ha dirigido acciones legales contra el decreto, argumentando violación a la autonomía universitaria.</p>
+                        <p><strong>Argumentos:</strong></p>
+                        <ul>
+                            <li><strong>A favor:</strong> La autonomía no justifica precariedad laboral</li>
+                            <li><strong>En contra:</strong> El decreto impone obligaciones sin consulta previa</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-handshake-slash"></i> 3. Clientelismo y Plantas Paralelas</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>La Denuncia:</strong> Según ASPU, durante décadas ha existido clientelismo y ausencia de regulaciones en la contratación docente.</p>
+                        <p><strong>El Cambio:</strong> Concursos públicos, transparencia y fin al nepotismo en la contratación.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-calculator"></i> 4. Impacto del Decreto 1279 de 2002</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>El Problema:</strong> El régimen salarial permite acumulación de puntos que genera aumentos del 76% (caso U. de Antioquia) sin recursos adicionales del Estado.</p>
+                        <p><strong>Solución:</strong> Reforma del Decreto 1279 para establecer topes sostenibles sin afectar derechos adquiridos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recursos Adicionales -->
+        <section>
+            <h2><i class="fas fa-link"></i> Recursos y Enlaces Oficiales</h2>
+            
+            <div class="info-box primary">
+                <h3><i class="fas fa-file-pdf"></i> Documentos Oficiales</h3>
+                <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=259637" target="_blank" class="btn">
+                    <i class="fas fa-download"></i> Texto Completo del Decreto 391
+                </a>
+                <a href="https://www.mineducacion.gov.co/portal/micrositios-superior/Formalizacion-Laboral/" target="_blank" class="btn">
+                    <i class="fas fa-external-link-alt"></i> Página MinEducación
+                </a>
+            </div>
+
+            <h3><i class="fas fa-users"></i> Organizaciones Sindicales</h3>
+            <ul>
+                <li><strong><i class="fas fa-handshake"></i> ASPU:</strong> Asociación Sindical de Profesores Universitarios</li>
+                <li><strong><i class="fas fa-handshake"></i> SINTRAUNICOL:</strong> Sindicato Nacional de Trabajadores de las Universidades</li>
+                <li><strong><i class="fas fa-handshake"></i> UTRADEC:</strong> Unión de Trabajadores de la Educación de Colombia</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3><i class="fas fa-graduation-cap"></i> Decreto 391 de 2025</h3>
+            <p>Información educativa sobre la formalización docente en Colombia</p>
+            
+            <div class="footer-links">
+                <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#videos"><i class="fas fa-video"></i> Videos</a>
+                <a href="#upc"><i class="fas fa-university"></i> UPC-ASPU</a>
+                <a href="#debates"><i class="fas fa-comments"></i> Debates</a>
+            </div>
+
+            <p style="margin-top: 2rem; opacity: 0.8;">
+                <i class="fas fa-info-circle"></i> Este sitio tiene fines informativos. Para información oficial, consulte fuentes gubernamentales.
+            </p>
+            <p style="opacity: 0.6;">© 2025 | Blog Informativo sobre Formalización Docente</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Accordion Toggle
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            
+            // Close all other accordions
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                if (item !== content) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.classList.remove('active');
+                }
+            });
+
+            // Toggle current accordion
+            content.classList.toggle('active');
+            element.classList.toggle('active');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 8px 20px rgba(0,0,0,0.2)';
+            } else {
+                navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
